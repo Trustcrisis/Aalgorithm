@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithm Problems</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f7f7f7;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        .section {
+            background: #fff;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        input[type="text"], input[type="number"] {
+            padding: 5px;
+            width: 200px;
+        }
+        button {
+            padding: 5px 10px;
+            margin-top: 5px;
+            cursor: pointer;
+        }
+        pre {
+            background: #eee;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Algorithm Problems</h1>
+
+    <div class="section">
+        <h2>Problem 1: Sum of Distinct Elements</h2>
+        <p>Set 1: <span id="set1-display">[3, 1, 7, 9]</span></p>
+        <p>Set 2: <span id="set2-display">[2, 4, 1, 9, 3]</span></p>
+        <button onclick="sumDistinct()">Calculate Sum of Distinct Elements</button>
+        <p>Result: <span id="distinct-sum"></span></p>
+    </div>
+
+    <div class="section">
+        <h2>Problem 2: Dot Product and Orthogonal Check</h2>
+        <p>Vector 1: <span id="v1-display">[1, 0, 0]</span></p>
+        <p>Vector 2: <span id="v2-display">[0, 1, 0]</span></p>
+        <button onclick="checkOrthogonal()">Check Orthogonal</button>
+        <p>Result: <span id="orthogonal-result"></span></p>
+    </div>
+
+    <script>
+        // Problem 1: Sum of distinct elements
+        const set1 = [3, 1, 7, 9];
+        const set2 = [2, 4, 1, 9, 3];
+
+        function sumDistinct() {
+            let sum = 0;
+
+            // Elements in set1 not in set2
+            for (let i = 0; i < set1.length; i++) {
+                if (!set2.includes(set1[i])) sum += set1[i];
+            }
+
+            // Elements in set2 not in set1
+            for (let i = 0; i < set2.length; i++) {
+                if (!set1.includes(set2[i])) sum += set2[i];
+            }
+
+            document.getElementById("distinct-sum").textContent = sum;
+        }
+
+        // Problem 2: Dot product and orthogonal check
+        const v1 = [1, 0, 0];
+        const v2 = [0, 1, 0];
+
+        function dotProduct(a, b) {
+            let result = 0;
+            for (let i = 0; i < a.length; i++) {
+                result += a[i] * b[i];
+            }
+            return result;
+        }
+
+        function checkOrthogonal() {
+            const ps = dotProduct(v1, v2);
+            const resultText = (ps === 0) ? "Vectors are orthogonal" : "Vectors are not orthogonal";
+            document.getElementById("orthogonal-result").textContent = resultText;
+        }
+    </script>
+</body>
+</html>
